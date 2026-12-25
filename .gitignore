@@ -1,0 +1,13 @@
+/target/
+/.receita/
+
+.idea
+*.iml
+.vscode
+.DS_Store
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
