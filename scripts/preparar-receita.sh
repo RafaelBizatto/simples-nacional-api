@@ -38,7 +38,7 @@ cp -R "$raiz/calculadora-rtc-regime-regular/flyway" "$projeto/flyway"
 mkdir -p "$projeto/calculadora/db" "$raiz/build"
 
 cd "$projeto"
-JAVA_HOME="$JAVA25_HOME" mvn -B -ntp flyway:migrate package \
+JAVA_HOME="$JAVA25_HOME" mvn -B -ntp clean flyway:migrate package \
   -Dflyway.configFiles=./flyway/flyway-pro.conf -DskipTests
 
 cp target/api-simples-nacional.jar calculadora/db/calculadora-pro.db "$raiz/build/"
