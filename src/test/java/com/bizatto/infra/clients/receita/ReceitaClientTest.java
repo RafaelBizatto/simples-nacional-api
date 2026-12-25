@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import feign.Feign;
 import feign.Request;
 import feign.Response;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -24,6 +25,8 @@ import org.springframework.format.support.DefaultFormattingConversionService;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 
 class ReceitaClientTest {
+
+  private static final LocalDate DATE = LocalDate.of(2027, 3, 15);
 
   private Request sentRequest;
 
@@ -43,6 +46,31 @@ class ReceitaClientTest {
             "http://receita/api/calculadora/observabilidade/simples-nacional/nao-assistido");
     assertThat(response.total().vCBSSNtot()).isEqualByComparingTo("11.61");
     assertThat(response.objetos()).hasSize(2);
+  }
+
+  @Test
+  void should_list_activities_sending_only_the_given_filters() {
+    var client = buildClient(200, "[{\"codigo\": \"01\"}]");
+
+    var activities = client.listActivities(DATE, List.of("I", "III"), "55", null);
+
+    assertThat(activities).extracting("codigo").containsExactly("01");
+    assertThat(sentRequest.url())
+        .isEqualTo(
+            "http://receita/api/calculadora/simples-nacional/atividades"
+                + "?data=2027-03-15&anexos=I&anexos=III&tpDoc=55");
+  }
+
+  @Test
+  void should_find_activity_by_code() {
+    var client = buildClient(200, "{\"codigo\": \"09\", \"sujeitaFatorR\": true}");
+
+    var activity = client.findActivity("09", DATE);
+
+    assertThat(activity.sujeitaFatorR()).isTrue();
+    assertThat(sentRequest.url())
+        .isEqualTo(
+            "http://receita/api/calculadora/simples-nacional/atividades/09?data=2027-03-15");
   }
 
   private ReceitaClient buildClient(int status, String body) {
