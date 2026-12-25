@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.bizatto</groupId>
+    <groupId>dev.calculasimples</groupId>
     <artifactId>simples-nacional-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
@@ -87,10 +87,10 @@
                 <version>${jacoco.version}</version>
                 <configuration>
                     <excludes>
-                        <exclude>com/bizatto/Application.class</exclude>
-                        <exclude>com/bizatto/domain/enumerations/**/*</exclude>
-                        <exclude>com/bizatto/domain/exceptions/**/*</exclude>
-                        <exclude>com/bizatto/infra/configuration/**/*</exclude>
+                        <exclude>dev/calculasimples/Application.class</exclude>
+                        <exclude>dev/calculasimples/domain/enumerations/**/*</exclude>
+                        <exclude>dev/calculasimples/domain/exceptions/**/*</exclude>
+                        <exclude>dev/calculasimples/infra/configuration/**/*</exclude>
                     </excludes>
                 </configuration>
                 <executions>
