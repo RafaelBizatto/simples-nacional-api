@@ -1,9 +1,11 @@
 package com.bizatto.application.handlers;
 
 import static org.springframework.http.HttpStatus.BAD_GATEWAY;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
 
 import com.bizatto.domain.dto.ErrorDetail;
+import com.bizatto.domain.exceptions.ActivityNotFoundException;
 import com.bizatto.domain.exceptions.RequestRejectedException;
 import feign.FeignException;
 import feign.RetryableException;
@@ -26,6 +28,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
   @ExceptionHandler(RequestRejectedException.class)
   public ProblemDetail handleRequestRejected(RequestRejectedException e) {
     return problem(e.getStatus(), e.getMessage(), e.getErrors());
+  }
+
+  @ExceptionHandler(ActivityNotFoundException.class)
+  public ProblemDetail handleActivityNotFound(ActivityNotFoundException e) {
+    return ProblemDetail.forStatusAndDetail(NOT_FOUND, e.getMessage());
   }
 
   @ExceptionHandler(RetryableException.class)
