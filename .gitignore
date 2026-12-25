@@ -1,13 +1,36 @@
+# Gerados pelo build
 /target/
 /.receita/
+*.jar
+*.class
+*.log
 
-.idea
-*.iml
-.vscode
-.DS_Store
+# Bancos locais
+*.db
+*.sqlite
 
+# Segredos e configuração pessoal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+settings.xml
+application-local.yml
+.claude/
+
+# Terraform: o estado guarda caminhos e dados da máquina
 .terraform/
 *.tfstate
 *.tfstate.*
+*.tfplan
 *.tfvars
 crash.log
+
+# IDE e sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
