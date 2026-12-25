@@ -1,0 +1,26 @@
+{
+  "id": "op-1",
+  "data": "2027-03-15",
+  "tpDoc": "55",
+  "CRT": "1",
+  "aliquotasEfetivas": {
+    "fatorR": true,
+    "impedimentoSublimite": false,
+    "anexoI": { "pCBSSN": "1.1612", "pIBSSN": "0.0129" },
+    "anexoIII": {
+      "pCBSSN": "2.2154",
+      "pIBSSN": "0.0257",
+      "semRedistribuicaoISS": { "pCBSSN": "1.99", "pIBSSN": "0.0231" }
+    }
+  },
+  "itens": [
+    {
+      "numero": 1,
+      "cAtivSN": "01",
+      "cClassTrib": "000001",
+      "ncm": "22030000",
+      "baseCalculo": "1000.00",
+      "valorImpostoSeletivo": "0.00"
+    }
+  ]
+}

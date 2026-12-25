@@ -1,0 +1,44 @@
+{
+  "oper": { "data": "2027-03-15", "tpDoc": "55", "CRT": "1", "regimeApuracao": "SN_PLENO" },
+  "resolucaoAliquotas": {
+    "fatorR": true,
+    "indSublimite": false,
+    "itens": [
+      {
+        "numero": 1,
+        "cAtivSN": "01",
+        "anexoAplicado": "I",
+        "tipoAliquota": "PAR_UNICO",
+        "regraAliquota": "ANEXO_SEM_ISS",
+        "pIBSSN": "0.0129",
+        "pCBSSN": "1.1612",
+        "motivo": "RESOLVIDA",
+        "avisos": []
+      }
+    ],
+    "avisos": []
+  },
+  "objetos": [
+    {
+      "nObj": 1,
+      "estadoItem": "CALCULADO",
+      "tribCalc": {
+        "vRBSNitem": "1000.00",
+        "tpRBSN": 1,
+        "vBC": "1000.00",
+        "pIBSSN": "0.0129",
+        "vIBSSN": "0.13",
+        "pCBSSN": "1.1612",
+        "vCBSSN": "11.61",
+        "IS": { "valor": "0.00" },
+        "totalItem": "11.74"
+      }
+    },
+    {
+      "nObj": 2,
+      "estadoItem": "NAO_CALCULADO",
+      "motivoEstado": { "codigo": "CATIVSN_AUSENTE", "descricao": "cAtivSN não informado" }
+    }
+  ],
+  "total": { "vRBSNtot": "1000.00", "vIBSSNtot": "0.13", "vCBSSNtot": "11.61", "totalTributos": "11.74" }
+}
