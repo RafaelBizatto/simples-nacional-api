@@ -91,6 +91,21 @@ oficiais e empacota a calculadora. Não há dump nem carga manual de dados.
 - Os containers não têm saída para a internet.
 - Não usa AWS nem outra nuvem. O estado do Terraform fica em arquivo local.
 
+## O que vem da Receita
+
+Este repositório não contém código da Receita. `make receita` baixa os projetos dela, e eles são usados sem alteração:
+
+| Repositório da Receita | O que é usado |
+|---|---|
+| [calculadora-rtc-simples-nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) | A aplicação inteira, em container próprio. É ela que faz a conta |
+| [calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) | Só a pasta `flyway/`, com as migrations que criam o banco |
+
+Da calculadora, a API chama três endpoints: cálculo não assistido, lista de atividades e busca de atividade.
+Os nomes dos campos seguem o contrato dela, e as alíquotas do JSON de exemplo vieram dos testes dela.
+
+O restante foi feito aqui: a API, o tratamento de erros, o aviso de itens sem cálculo, os testes, o script de
+preparação, os Dockerfiles e o Terraform.
+
 ## Como rodar
 
 Requisitos: JDK 21, JDK 25 (só para compilar a calculadora), Maven, Docker, Terraform 1.9+ e `make`.
@@ -153,3 +168,9 @@ O relatório fica em `target/site/jacoco/index.html`.
 ## Atualizar a calculadora
 
 Troque `SIMPLES_COMMIT` e `REGULAR_COMMIT` em `scripts/preparar-receita.sh` e rode `make receita subir`.
+
+## Licença
+
+[MIT](LICENSE). Os projetos da Receita também são MIT, com direitos da Receita Federal do Brasil.
+
+Projeto pessoal, sem vínculo com a Receita Federal.
