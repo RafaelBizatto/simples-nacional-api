@@ -1,0 +1,15 @@
+{
+  "type": "about:blank",
+  "title": "Erros no processamento do cálculo do Simples Nacional",
+  "status": 422,
+  "detail": "O cálculo contém 1 erro(s).",
+  "errors": [
+    {
+      "type": "http://calculadora/erros?codigo=VSN-016",
+      "title": "CRT inválido",
+      "code": "VSN-016",
+      "pointer": "#/CRT",
+      "detail": "CRT deve ser 1, 2, 3 ou 4"
+    }
+  ]
+}
