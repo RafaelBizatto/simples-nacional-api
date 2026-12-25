@@ -53,10 +53,18 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             .map(
                 field ->
                     new ErrorDetail(
-                        "Campo inválido", null, field.getField(), field.getDefaultMessage()))
+                        "Campo inválido",
+                        null,
+                        toPointer(field.getField()),
+                        field.getDefaultMessage()))
             .toList();
     return ResponseEntity.status(status)
         .body(problem(status, "Um ou mais campos são inválidos", errors));
+  }
+
+  /** Mesmo formato da Receita: itens[0].baseCalculo vira #/itens/0/baseCalculo. */
+  private String toPointer(String field) {
+    return "#/" + field.replace("].", "/").replace("[", "/").replace("]", "");
   }
 
   private ProblemDetail problem(HttpStatusCode status, String detail, List<ErrorDetail> errors) {

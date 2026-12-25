@@ -68,7 +68,22 @@ class CalculationControllerTest {
                 .content("{\"id\": \"op-1\", \"data\": \"2027-03-15\", \"tpDoc\": \"55\", \"itens\": []}")
                 .contentType(APPLICATION_JSON))
         .andExpect(status().isBadRequest())
-        .andExpect(jsonPath("$.errors[0].pointer").value("itens"));
+        .andExpect(jsonPath("$.errors[0].pointer").value("#/itens"));
+
+    then(calculateTaxes).shouldHaveNoInteractions();
+  }
+
+  @Test
+  void when_item_field_is_missing_should_point_to_the_item() throws Exception {
+    mockMvc
+        .perform(
+            post(CONTEXT_ROOT)
+                .content(
+                    getContentAsString("requests/calculation-request.json")
+                        .replace("\"baseCalculo\": \"1000.00\",", ""))
+                .contentType(APPLICATION_JSON))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.errors[0].pointer").value("#/itens/0/baseCalculo"));
 
     then(calculateTaxes).shouldHaveNoInteractions();
   }
